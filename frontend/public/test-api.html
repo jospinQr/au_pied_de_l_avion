@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test API Backend</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button {
+            background: #0d6efd;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0b5ed7;
+        }
+        pre {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .error { color: #dc3545; }
+        .success { color: #198754; }
+    </style>
+</head>
+<body>
+    <h1>🔧 Test de Connexion API Backend</h1>
+    
+    <div class="test-section">
+        <h2>Configuration</h2>
+        <p><strong>URL API:</strong> <span id="api-url"></span></p>
+        <button onclick="testConfig()">Vérifier Config</button>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 1: Chambres (GET)</h2>
+        <button onclick="testChambres()">Tester GET /chambres</button>
+        <div id="chambres-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 2: Salles (GET)</h2>
+        <button onclick="testSalles()">Tester GET /salles</button>
+        <div id="salles-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Test 3: Réservations (GET)</h2>
+        <button onclick="testReservations()">Tester GET /reservations</button>
+        <div id="reservations-result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Console</h2>
+        <pre id="console"></pre>
+    </div>
+
+    <script>
+        // Configuration
+        const API_BASE_URL = 'http://localhost/AuPiedAvion/backend/api';
+        document.getElementById('api-url').textContent = API_BASE_URL;
+
+        function log(message, type = 'info') {
+            const console = document.getElementById('console');
+            const timestamp = new Date().toLocaleTimeString();
+            const color = type === 'error' ? 'red' : type === 'success' ? 'green' : 'black';
+            console.innerHTML += `<span style="color: ${color}">[${timestamp}] ${message}</span>\n`;
+            console.scrollTop = console.scrollHeight;
+        }
+
+        function testConfig() {
+            log('Configuration de l\'API:', 'info');
+            log(`URL de base: ${API_BASE_URL}`, 'info');
+            log(`Timeout: 30000ms`, 'info');
+        }
+
+        async function testChambres() {
+            const resultDiv = document.getElementById('chambres-result');
+            resultDiv.innerHTML = '<p>⏳ Chargement...</p>';
+            log('Test GET /chambres...');
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/chambres`, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                log(`Réponse HTTP: ${response.status} ${response.statusText}`, 
+                    response.ok ? 'success' : 'error');
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = `
+                        <p class="success">✅ Succès! ${data.data?.length || 0} chambre(s) trouvée(s)</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                    log(`✅ ${data.data?.length || 0} chambre(s) récupérée(s)`, 'success');
+                } else {
+                    resultDiv.innerHTML = `
+                        <p class="error">❌ Erreur: ${data.message || 'Erreur inconnue'}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                    log(`❌ Erreur: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <p class="error">❌ Erreur de connexion</p>
+                    <pre>${error.message}\n${error.stack}</pre>
+                `;
+                log(`❌ Erreur: ${error.message}`, 'error');
+                log(`Stack: ${error.stack}`, 'error');
+            }
+        }
+
+        async function testSalles() {
+            const resultDiv = document.getElementById('salles-result');
+            resultDiv.innerHTML = '<p>⏳ Chargement...</p>';
+            log('Test GET /salles...');
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/salles`, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                log(`Réponse HTTP: ${response.status} ${response.statusText}`, 
+                    response.ok ? 'success' : 'error');
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = `
+                        <p class="success">✅ Succès! ${data.data?.length || 0} salle(s) trouvée(s)</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                    log(`✅ ${data.data?.length || 0} salle(s) récupérée(s)`, 'success');
+                } else {
+                    resultDiv.innerHTML = `
+                        <p class="error">❌ Erreur: ${data.message || 'Erreur inconnue'}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                    log(`❌ Erreur: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <p class="error">❌ Erreur de connexion</p>
+                    <pre>${error.message}</pre>
+                `;
+                log(`❌ Erreur: ${error.message}`, 'error');
+            }
+        }
+
+        async function testReservations() {
+            const resultDiv = document.getElementById('reservations-result');
+            resultDiv.innerHTML = '<p>⏳ Chargement...</p>';
+            log('Test GET /reservations...');
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/reservations`, {
+                    method: 'GET',
+                    headers: {
+                        'Accept': 'application/json',
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                log(`Réponse HTTP: ${response.status} ${response.statusText}`, 
+                    response.ok ? 'success' : 'error');
+
+                const data = await response.json();
+                
+                if (response.ok) {
+                    resultDiv.innerHTML = `
+                        <p class="success">✅ Succès! ${data.data?.length || 0} réservation(s) trouvée(s)</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                    log(`✅ ${data.data?.length || 0} réservation(s) récupérée(s)`, 'success');
+                } else {
+                    resultDiv.innerHTML = `
+                        <p class="error">❌ Erreur: ${data.message || 'Erreur inconnue'}</p>
+                        <pre>${JSON.stringify(data, null, 2)}</pre>
+                    `;
+                    log(`❌ Erreur: ${data.message}`, 'error');
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `
+                    <p class="error">❌ Erreur de connexion</p>
+                    <pre>${error.message}</pre>
+                `;
+                log(`❌ Erreur: ${error.message}`, 'error');
+            }
+        }
+
+        // Test auto au chargement
+        window.addEventListener('load', () => {
+            log('Page de test chargée', 'success');
+            log('Cliquez sur les boutons pour tester les endpoints');
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Au Pied de l'Avion - Hôtel de charme et centre d'accueil. Réservez votre chambre ou salle de réunion en ligne.">
+    <meta name="keywords" content="hôtel, hébergement, réservation, chambres, salles de réunion">
+    <meta name="author" content="Au Pied de l'Avion">
+    <title>Au Pied de l'Avion - Hôtel & Centre d'Accueil</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" 
+          integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="./assets/styles.css?v=2.1">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./assets/logo.png">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light sticky-top" role="navigation">
+        <div class="container">
+            <a class="navbar-brand" href="#/">
+                <img src="./assets/logo.png" alt="Logo Au Pied de l'Avion" class="d-inline-block align-text-top me-2">
+                <span class="brand-text">Au Pied de l'Avion</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Basculer la navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#/" data-link>Accueil</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#/chambres" data-link>Nos Chambres</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#/salles" data-link>Salles de Réunion</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="servicesDropdown" role="button" 
+                           data-bs-toggle="dropdown" aria-expanded="false">
+                            Services
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-custom" aria-labelledby="servicesDropdown">
+                            <li>
+                                <a class="dropdown-item" href="#/restaurant" data-link>
+                                    <i class="bi bi-cup-hot me-2 text-primary-custom"></i>Restaurant & Bar
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item" href="#/formation" data-link>
+                                    <i class="bi bi-mortarboard me-2 text-primary-custom"></i>Formation Hôtelière
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#/a-propos" data-link>À Propos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#/contact" data-link>Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link btn btn-primary text-white ms-lg-2" href="#/reserver" data-link>
+                            <i class="bi bi-calendar-check"></i> Réserver
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main role="main">
+        <!-- Toast Container (pour les notifications) -->
+        <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 9999;" aria-live="polite" aria-atomic="true">
+            <div id="toast-placeholder"></div>
+        </div>
+
+        <!-- Loading Overlay -->
+        <div id="loading-overlay" class="loading-overlay d-none" role="status" aria-live="polite">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Chargement...</span>
+            </div>
+        </div>
+
+        <!-- Page Content -->
+        <div id="app-content">
+            <!-- Le contenu dynamique sera injecté ici -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer bg-dark text-light py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <h5 class="mb-3">
+                        <img src="./assets/logo.png" alt="Logo" class="me-2">
+                        Au Pied de l'Avion
+                    </h5>
+                    <p class="text-light-emphasis">
+                        Votre hôtel de charme et centre d'accueil, alliant confort moderne et service personnalisé.
+                    </p>
+                    <div class="social-links mt-3">
+                        <a href="#" class="text-light me-3" aria-label="Facebook"><i class="bi bi-facebook fs-5"></i></a>
+                        <a href="#" class="text-light me-3" aria-label="Instagram"><i class="bi bi-instagram fs-5"></i></a>
+                        <a href="#" class="text-light me-3" aria-label="Twitter"><i class="bi bi-twitter fs-5"></i></a>
+                        <a href="#" class="text-light" aria-label="LinkedIn"><i class="bi bi-linkedin fs-5"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-lg-0">
+                    <h6 class="text-uppercase mb-3">Navigation</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#/" class="text-light-emphasis text-decoration-none" data-link>Accueil</a></li>
+                        <li class="mb-2"><a href="#/chambres" class="text-light-emphasis text-decoration-none" data-link>Chambres</a></li>
+                        <li class="mb-2"><a href="#/salles" class="text-light-emphasis text-decoration-none" data-link>Salles</a></li>
+                        <li class="mb-2"><a href="#/restaurant" class="text-light-emphasis text-decoration-none" data-link>Restaurant/Bar</a></li>
+                        <li class="mb-2"><a href="#/formation" class="text-light-emphasis text-decoration-none" data-link>Formation</a></li>
+                        <li class="mb-2"><a href="#/a-propos" class="text-light-emphasis text-decoration-none" data-link>À Propos</a></li>
+                        <li class="mb-2"><a href="#/contact" class="text-light-emphasis text-decoration-none" data-link>Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4 mb-4 mb-lg-0">
+                    <h6 class="text-uppercase mb-3">Services</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><a href="#/reserver" class="text-light-emphasis text-decoration-none" data-link>Réservation</a></li>
+                        <li class="mb-2"><a href="#/restaurant" class="text-light-emphasis text-decoration-none" data-link>Restaurant & Bar</a></li>
+                        <li class="mb-2"><a href="#/formation" class="text-light-emphasis text-decoration-none" data-link>Formation Hôtelière</a></li>
+                        <li class="mb-2"><a href="#" class="text-light-emphasis text-decoration-none">Wi-Fi Gratuit</a></li>
+                        <li class="mb-2"><a href="#" class="text-light-emphasis text-decoration-none">Parking</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3 col-md-4">
+                    <h6 class="text-uppercase mb-3">Contact</h6>
+                    <ul class="list-unstyled">
+                        <li class="mb-2">
+                            <i class="bi bi-geo-alt me-2"></i>
+                            123 Rue de l'Aviation<br>75001 Paris, France
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-telephone me-2"></i>
+                            <a href="tel:+33123456789" class="text-light-emphasis text-decoration-none">+33 1 23 45 67 89</a>
+                        </li>
+                        <li class="mb-2">
+                            <i class="bi bi-envelope me-2"></i>
+                            <a href="mailto:contact@aupiedavion.fr" class="text-light-emphasis text-decoration-none">contact@aupiedavion.fr</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4 bg-light opacity-25">
+            <div class="row">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="mb-0 text-light-emphasis">
+                        &copy; <span id="current-year"></span> Au Pied de l'Avion. Tous droits réservés.
+                    </p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="#" class="text-light-emphasis text-decoration-none me-3">Mentions légales</a>
+                    <a href="#" class="text-light-emphasis text-decoration-none me-3">CGV</a>
+                    <a href="#" class="text-light-emphasis text-decoration-none">Politique de confidentialité</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" 
+            integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" 
+            crossorigin="anonymous"></script>
+
+    <!-- Configuration -->
+    <script>
+        // Configuration globale de l'application
+        window.__CONFIG__ = {
+            API_BASE_URL: 'http://localhost/AuPiedAvion/backend/',
+            API_TIMEOUT: 30000,
+            DEBUG: true
+        };
+
+        // Année courante pour le footer
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+
+    <!-- Application principale (modules ES6) -->
+    <script type="module" src="../src/main.js"></script>
+</body>
+</html>

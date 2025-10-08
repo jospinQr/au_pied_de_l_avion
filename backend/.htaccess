@@ -1,0 +1,35 @@
+RewriteEngine On
+
+# Autoriser l'accès aux fichiers PHP
+<Files "*.php">
+    Order Allow,Deny
+    Allow from all
+</Files>
+
+# CORS
+Header always set Access-Control-Allow-Origin "*"
+Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
+
+# Routes API
+RewriteRule ^api/auth/login/?$ api/auth/login.php [L]
+RewriteRule ^api/auth/logout/?$ api/auth/logout.php [L]
+RewriteRule ^api/auth/me/?$ api/auth/me.php [L]
+
+RewriteRule ^api/chambres/?$ api/chambres/index.php [L]
+RewriteRule ^api/chambres/available/?$ api/chambres/available.php [L]
+RewriteRule ^api/chambres/create/?$ api/chambres/create.php [L]
+RewriteRule ^api/chambres/update/?$ api/chambres/update.php [L]
+RewriteRule ^api/chambres/delete/?$ api/chambres/delete.php [L]
+
+RewriteRule ^api/salles/?$ api/salles/index.php [L]
+RewriteRule ^api/salles/available/?$ api/salles/available.php [L]
+RewriteRule ^api/salles/create/?$ api/salles/create.php [L]
+RewriteRule ^api/salles/update/?$ api/salles/update.php [L]
+RewriteRule ^api/salles/delete/?$ api/salles/delete.php [L]
+
+RewriteRule ^api/reservations/?$ api/reservations/index.php [L]
+RewriteRule ^api/reservations/create/?$ api/reservations/create.php [L]
+RewriteRule ^api/reservations/update/?$ api/reservations/update.php [L]
+RewriteRule ^api/reservations/delete/?$ api/reservations/delete.php [L]
+RewriteRule ^api/reservations/confirm/?$ api/reservations/confirm.php [L]
