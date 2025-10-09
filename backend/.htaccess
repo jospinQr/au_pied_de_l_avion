@@ -9,27 +9,26 @@ RewriteEngine On
 # CORS
 Header always set Access-Control-Allow-Origin "*"
 Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
-Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
+Header always set Access-Control-Allow-Headers "Content-Type, Authorization, X-HTTP-Method-Override, X-Requested-With"
 
-# Routes API
-RewriteRule ^api/auth/login/?$ api/auth/login.php [L]
-RewriteRule ^api/auth/logout/?$ api/auth/logout.php [L]
-RewriteRule ^api/auth/me/?$ api/auth/me.php [L]
+# Routes API - Préserver la méthode HTTP
+RewriteRule ^api/auth/login/?$ api/auth/login.php [L,QSA,E=REQUEST_METHOD:%{REQUEST_METHOD}]
+RewriteRule ^api/auth/logout/?$ api/auth/logout.php [L,QSA,E=REQUEST_METHOD:%{REQUEST_METHOD}]
+RewriteRule ^api/auth/me/?$ api/auth/me.php [L,QSA,E=REQUEST_METHOD:%{REQUEST_METHOD}]
 
-RewriteRule ^api/chambres/?$ api/chambres/index.php [L]
-RewriteRule ^api/chambres/available/?$ api/chambres/available.php [L]
-RewriteRule ^api/chambres/create/?$ api/chambres/create.php [L]
-RewriteRule ^api/chambres/update/?$ api/chambres/update.php [L]
-RewriteRule ^api/chambres/delete/?$ api/chambres/delete.php [L]
+# Routes pour les chambres - Laisse index.php gérer toutes les méthodes
+RewriteRule ^api/chambres/?$ api/chambres/index.php [L,QSA]
+RewriteRule ^api/chambres/available/?$ api/chambres/available.php [L,QSA]
+RewriteRule ^api/chambres/([0-9]+)/?$ api/chambres/index.php?id=$1 [L,QSA]
+RewriteRule ^api/chambres/([0-9]+)/images/?$ api/chambres/images.php?chambre_id=$1 [L,QSA]
+RewriteRule ^api/chambres/images/?$ api/chambres/images.php [L,QSA]
 
-RewriteRule ^api/salles/?$ api/salles/index.php [L]
-RewriteRule ^api/salles/available/?$ api/salles/available.php [L]
-RewriteRule ^api/salles/create/?$ api/salles/create.php [L]
-RewriteRule ^api/salles/update/?$ api/salles/update.php [L]
-RewriteRule ^api/salles/delete/?$ api/salles/delete.php [L]
+# Routes pour les salles
+RewriteRule ^api/salles/?$ api/salles/index.php [L,QSA]
+RewriteRule ^api/salles/available/?$ api/salles/available.php [L,QSA]
+RewriteRule ^api/salles/([0-9]+)/?$ api/salles/index.php?id=$1 [L,QSA]
 
-RewriteRule ^api/reservations/?$ api/reservations/index.php [L]
-RewriteRule ^api/reservations/create/?$ api/reservations/create.php [L]
-RewriteRule ^api/reservations/update/?$ api/reservations/update.php [L]
-RewriteRule ^api/reservations/delete/?$ api/reservations/delete.php [L]
-RewriteRule ^api/reservations/confirm/?$ api/reservations/confirm.php [L]
+# Routes pour les réservations
+RewriteRule ^api/reservations/?$ api/reservations/index.php [L,QSA]
+RewriteRule ^api/reservations/([0-9]+)/?$ api/reservations/index.php?id=$1 [L,QSA]
+RewriteRule ^api/reservations/confirm/?$ api/reservations/confirm.php [L,QSA]

@@ -5,7 +5,7 @@
 
 import httpClient from './httpClient.js';
 
-const ENDPOINT = 'api/salles';
+const ENDPOINT = 'api/salles/';  // ⚠️ IMPORTANT: Le slash final évite une redirection 301
 
 /**
  * Récupérer toutes les salles avec filtres optionnels
@@ -75,7 +75,8 @@ export async function createSalle(data) {
  */
 export async function updateSalle(id, data) {
     try {
-        const response = await httpClient.put(`${ENDPOINT}/${id}`, data);
+        // Utilise query string pour éviter les problèmes de routing
+        const response = await httpClient.put(`${ENDPOINT}?id=${id}`, data);
         return response.data || response;
     } catch (error) {
         if (error.status === 422 || error.status === 400) {
@@ -97,7 +98,8 @@ export async function updateSalle(id, data) {
  */
 export async function deleteSalle(id) {
     try {
-        await httpClient.delete(`${ENDPOINT}/${id}`);
+        // Utilise query string pour éviter les problèmes de routing
+        await httpClient.delete(`${ENDPOINT}?id=${id}`);
         return { success: true };
     } catch (error) {
         if (error.status === 404) {

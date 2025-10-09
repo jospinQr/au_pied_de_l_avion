@@ -166,7 +166,7 @@ export async function renderReserver() {
                                 <li>Votre réservation sera confirmée après traitement de votre demande</li>
                                 <li>Vous recevrez un email de confirmation avec tous les détails</li>
                                 <li>Annulation gratuite jusqu'à 48h avant l'arrivée</li>
-                                <li>Pour toute question, contactez-nous au +33 1 23 45 67 89</li>
+                                <li>Pour toute question, contactez-nous au +243 81 234 5678</li>
                             </ul>
                         </div>
                     </div>
@@ -298,18 +298,27 @@ async function handleSubmit(e) {
 
     const formData = new FormData(form);
     const type = formData.get('type');
+    
+    // Convertir les dates datetime-local vers le format MySQL (Y-m-d H:i:s)
+    const convertDateTimeLocal = (datetimeLocal) => {
+        if (!datetimeLocal) return null;
+        // datetime-local format: "2025-10-09T14:30"
+        // MySQL format: "2025-10-09 14:30:00"
+        return datetimeLocal.replace('T', ' ') + ':00';
+    };
+    
     const data = {
         type: type,
-        chambre_id: type === 'chambre' ? formData.get('chambre_id') : null,
-        salle_id: type === 'salle' ? formData.get('salle_id') : null,
-        date_debut: formData.get('date_debut'),
-        date_fin: formData.get('date_fin'),
+        chambre_id: type === 'chambre' ? parseInt(formData.get('chambre_id')) || null : null,
+        salle_id: type === 'salle' ? parseInt(formData.get('salle_id')) || null : null,
+        date_debut: convertDateTimeLocal(formData.get('date_debut')),
+        date_fin: convertDateTimeLocal(formData.get('date_fin')),
         nombre_personnes: parseInt(formData.get('nombre_personnes')),
         nom_client: formData.get('nom_client'),
         email_client: formData.get('email_client'),
-        telephone_client: formData.get('telephone_client'),
-        commentaire: formData.get('commentaire'),
-        prix_total: getPriceFromEstimate(),
+        telephone: formData.get('telephone_client'),  // Backend attend 'telephone'
+        commentaires: formData.get('commentaire'),     // Backend attend 'commentaires'
+        prix_total: getPriceFromEstimate(),            // Backend attend 'prix_total'
         statut: 'en_attente'
     };
 
@@ -349,10 +358,10 @@ function getPriceFromEstimate() {
  * Formater un prix
  */
 function formatPrice(price) {
-    if (!price) return '0 €';
-    return new Intl.NumberFormat('fr-FR', { 
+    if (!price) return '0 $';
+    return new Intl.NumberFormat('en-US', { 
         style: 'currency', 
-        currency: 'EUR', 
+        currency: 'USD', 
         maximumFractionDigits: 0 
     }).format(price);
 }

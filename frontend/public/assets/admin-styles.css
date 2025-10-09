@@ -1,0 +1,301 @@
+/**
+ * Styles pour les pages d'administration
+ */
+
+/* En-tête admin */
+.admin-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Cartes de statistiques */
+.stat-card {
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.filter-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.filter-card.border-primary {
+    border-width: 3px !important;
+}
+
+/* Cartes d'action */
+.action-card {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.action-card:hover {
+    color: inherit;
+}
+
+.action-card .hover-shadow:hover {
+    box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.1);
+    background-color: #f8f9fa;
+}
+
+/* Cercles d'icônes */
+.icon-circle {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+/* Page de connexion admin */
+.admin-login {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+}
+
+.admin-login .card {
+    border-radius: 1rem;
+    animation: fadeInUp 0.5s ease;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tableaux */
+.table-hover tbody tr {
+    transition: background-color 0.2s ease;
+}
+
+/* Boutons */
+.btn-group-sm .btn {
+    transition: all 0.2s ease;
+}
+
+.btn-group-sm .btn:hover {
+    transform: scale(1.1);
+}
+
+/* Modal */
+.modal-content {
+    border-radius: 1rem;
+    border: none;
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 1rem 1rem 0 0;
+}
+
+.modal-footer {
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 0 0 1rem 1rem;
+}
+
+/* Formulaires */
+.form-control:focus,
+.form-select:focus {
+    border-color: #28a745;
+    box-shadow: 0 0 0 0.25rem rgba(40, 167, 69, 0.25);
+}
+
+/* États de chargement */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+/* Badges personnalisés */
+.badge {
+    font-weight: 500;
+    padding: 0.35em 0.65em;
+}
+
+/* Cartes */
+.card {
+    transition: all 0.3s ease;
+}
+
+.hover-shadow:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .admin-header h4 {
+        font-size: 1.2rem;
+    }
+    
+    .icon-circle {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .icon-circle i {
+        font-size: 1.2rem !important;
+    }
+}
+
+/* Animation pour les éléments de liste */
+.list-group-item {
+    transition: background-color 0.2s ease;
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* Style pour les empty states */
+.empty-state {
+    padding: 3rem 1rem;
+    text-align: center;
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    opacity: 0.5;
+}
+
+/* Dropdown personnalisé */
+.dropdown-menu {
+    border-radius: 0.5rem;
+    border: none;
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.dropdown-item {
+    transition: background-color 0.2s ease;
+}
+
+.dropdown-item:hover {
+    background-color: #f8f9fa;
+}
+
+/* Onglets */
+.nav-tabs .nav-link:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: #f8f9fa !important;
+    color: #6c757d !important;
+}
+
+.nav-tabs .nav-link:disabled:hover {
+    border-color: transparent !important;
+}
+
+/* Scrollbar personnalisée */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #28a745;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #1e7e34;
+}
+
+/* Surcharge des couleurs Bootstrap en VERT - UNIQUEMENT pour les pages admin */
+
+/* En-tête admin en vert */
+.admin-header {
+    background: linear-gradient(135deg, #28a745 0%, #1e7e34 100%);
+}
+
+/* Couleurs dans les conteneurs admin */
+.admin-login .bg-primary,
+.admin-dashboard .bg-primary,
+section.admin-dashboard .bg-primary {
+    background-color: #28a745 !important;
+}
+
+.admin-login .text-primary,
+.admin-dashboard .text-primary,
+section.admin-dashboard .text-primary {
+    color: #28a745 !important;
+}
+
+.admin-login .border-primary,
+.admin-dashboard .border-primary,
+section.admin-dashboard .border-primary {
+    border-color: #28a745 !important;
+}
+
+.admin-login .btn-primary,
+.admin-dashboard .btn-primary,
+section.admin-dashboard .btn-primary {
+    background-color: #28a745 !important;
+    border-color: #28a745 !important;
+}
+
+.admin-login .btn-primary:hover,
+.admin-login .btn-primary:focus,
+.admin-login .btn-primary:active,
+.admin-dashboard .btn-primary:hover,
+.admin-dashboard .btn-primary:focus,
+.admin-dashboard .btn-primary:active,
+section.admin-dashboard .btn-primary:hover,
+section.admin-dashboard .btn-primary:focus,
+section.admin-dashboard .btn-primary:active {
+    background-color: #1e7e34 !important;
+    border-color: #1e7e34 !important;
+}
+
+.admin-login .btn-outline-primary,
+.admin-dashboard .btn-outline-primary,
+section.admin-dashboard .btn-outline-primary {
+    color: #28a745 !important;
+    border-color: #28a745 !important;
+}
+
+.admin-login .btn-outline-primary:hover,
+.admin-dashboard .btn-outline-primary:hover,
+section.admin-dashboard .btn-outline-primary:hover {
+    background-color: #28a745 !important;
+    border-color: #28a745 !important;
+    color: white !important;
+}
+
+/* Icônes dans les pages admin */
+.admin-dashboard .icon-circle.bg-primary,
+section.admin-dashboard .icon-circle.bg-primary {
+    background-color: #28a745 !important;
+}

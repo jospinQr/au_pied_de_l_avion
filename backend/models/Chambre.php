@@ -24,10 +24,11 @@ class Chambre {
      */
     public function create($data) {
         $sql = "INSERT INTO {$this->table} 
-                (nom, description, capacite, prix_nuit, image_url, statut, equipements, superficie, lit_type, vue_type) 
-                VALUES (:nom, :description, :capacite, :prix_nuit, :image_url, :statut, :equipements, :superficie, :lit_type, :vue_type)";
+                (numero_chambre, nom, description, capacite, prix_nuit, image_url, statut, equipements, superficie, lit_type, vue_type) 
+                VALUES (:numero_chambre, :nom, :description, :capacite, :prix_nuit, :image_url, :statut, :equipements, :superficie, :lit_type, :vue_type)";
         
         $stmt = $this->db->prepare($sql);
+        $stmt->bindParam(':numero_chambre', $data['numero_chambre']);
         $stmt->bindParam(':nom', $data['nom']);
         $stmt->bindParam(':description', $data['description']);
         $stmt->bindParam(':capacite', $data['capacite']);
@@ -39,7 +40,10 @@ class Chambre {
         $stmt->bindParam(':lit_type', $data['lit_type']);
         $stmt->bindParam(':vue_type', $data['vue_type']);
         
-        return $stmt->execute();
+        if ($stmt->execute()) {
+            return $this->db->lastInsertId();
+        }
+        return false;
     }
     
     /**

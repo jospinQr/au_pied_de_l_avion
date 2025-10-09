@@ -138,7 +138,7 @@ export async function renderRestaurantBar() {
                                                 <strong>Salade Tropicale</strong>
                                                 <p class="text-muted small mb-0">Fruits frais, avocat, crevettes</p>
                                             </div>
-                                            <span class="text-primary-custom fw-bold">12€</span>
+                                            <span class="text-primary-custom fw-bold">12$</span>
                                         </div>
                                     </li>
                                     <li class="mb-3">
@@ -147,7 +147,7 @@ export async function renderRestaurantBar() {
                                                 <strong>Soupe du Jour</strong>
                                                 <p class="text-muted small mb-0">Préparée avec des légumes frais</p>
                                             </div>
-                                            <span class="text-primary-custom fw-bold">8€</span>
+                                            <span class="text-primary-custom fw-bold">8$</span>
                                         </div>
                                     </li>
                                     <li class="mb-3">
@@ -156,7 +156,7 @@ export async function renderRestaurantBar() {
                                                 <strong>Bruschetta Maison</strong>
                                                 <p class="text-muted small mb-0">Tomates, basilic, huile d'olive</p>
                                             </div>
-                                            <span class="text-primary-custom fw-bold">10€</span>
+                                            <span class="text-primary-custom fw-bold">10$</span>
                                         </div>
                                     </li>
                                 </ul>
@@ -181,7 +181,7 @@ export async function renderRestaurantBar() {
                                                 <strong>Poulet Grillé</strong>
                                                 <p class="text-muted small mb-0">Accompagné de légumes de saison</p>
                                             </div>
-                                            <span class="text-primary-custom fw-bold">18€</span>
+                                            <span class="text-primary-custom fw-bold">18$</span>
                                         </div>
                                     </li>
                                     <li class="mb-3">
@@ -190,7 +190,7 @@ export async function renderRestaurantBar() {
                                                 <strong>Poisson du Jour</strong>
                                                 <p class="text-muted small mb-0">Selon arrivage, sauce créole</p>
                                             </div>
-                                            <span class="text-primary-custom fw-bold">22€</span>
+                                            <span class="text-primary-custom fw-bold">22$</span>
                                         </div>
                                     </li>
                                     <li class="mb-3">
@@ -199,7 +199,7 @@ export async function renderRestaurantBar() {
                                                 <strong>Plat Végétarien</strong>
                                                 <p class="text-muted small mb-0">Curry de légumes, riz parfumé</p>
                                             </div>
-                                            <span class="text-primary-custom fw-bold">16€</span>
+                                            <span class="text-primary-custom fw-bold">16$</span>
                                         </div>
                                     </li>
                                 </ul>
@@ -224,7 +224,7 @@ export async function renderRestaurantBar() {
                                                 <strong>Tarte aux Fruits</strong>
                                                 <p class="text-muted small mb-0">Fruits tropicaux frais</p>
                                             </div>
-                                            <span class="text-primary-custom fw-bold">8€</span>
+                                            <span class="text-primary-custom fw-bold">8$</span>
                                         </div>
                                     </li>
                                     <li class="mb-3">
@@ -233,7 +233,7 @@ export async function renderRestaurantBar() {
                                                 <strong>Cocktail Maison</strong>
                                                 <p class="text-muted small mb-0">Spécialité du chef barman</p>
                                             </div>
-                                            <span class="text-primary-custom fw-bold">12€</span>
+                                            <span class="text-primary-custom fw-bold">12$</span>
                                         </div>
                                     </li>
                                     <li class="mb-3">
@@ -242,7 +242,7 @@ export async function renderRestaurantBar() {
                                                 <strong>Café Gourmand</strong>
                                                 <p class="text-muted small mb-0">Café et mignardises</p>
                                             </div>
-                                            <span class="text-primary-custom fw-bold">7€</span>
+                                            <span class="text-primary-custom fw-bold">7$</span>
                                         </div>
                                     </li>
                                 </ul>
@@ -319,8 +319,8 @@ export async function renderRestaurantBar() {
                                 <div>
                                     <h5>Réservations</h5>
                                     <p class="text-muted mb-0">
-                                        +33 1 23 45 67 89<br>
-                                        <a href="mailto:restaurant@aupiedavion.fr">restaurant@aupiedavion.fr</a>
+                                        +243 81 234 5678<br>
+                                        <a href="mailto:restaurant@aupiedavion.cd">restaurant@aupiedavion.cd</a>
                                     </p>
                                 </div>
                             </div>
@@ -381,7 +381,7 @@ export async function renderRestaurantBar() {
                     Réservez votre table dès maintenant pour une expérience gastronomique unique
                 </p>
                 <div class="d-flex gap-3 justify-content-center flex-wrap">
-                    <a href="tel:+33123456789" class="btn btn-light btn-lg">
+                    <a href="tel:+243812345678" class="btn btn-light btn-lg">
                         <i class="bi bi-telephone me-2"></i>Réserver par téléphone
                     </a>
                     <a href="#/contact" class="btn btn-outline-light btn-lg" data-link>

@@ -5,7 +5,7 @@
 
 import httpClient from './httpClient.js';
 
-const ENDPOINT = 'api/chambres';
+const ENDPOINT = 'api/chambres/';  // ⚠️ IMPORTANT: Le slash final évite une redirection 301
 
 /**
  * Récupérer toutes les chambres avec filtres optionnels
@@ -56,9 +56,33 @@ export async function getChambresDisponibles(dateDebut, dateFin, filters = {}) {
  */
 export async function createChambre(data) {
     try {
+        console.log('📤 createChambre - Envoi des données:', data);
         const response = await httpClient.post(ENDPOINT, data);
-        return response.data || response;
+        
+        console.log('📥 createChambre - Réponse complète:', response);
+        console.log('📥 createChambre - Type de response:', typeof response);
+        console.log('📥 createChambre - response.data:', response.data);
+        console.log('📥 createChambre - Type de response.data:', typeof response.data);
+        console.log('📥 createChambre - Est un array:', Array.isArray(response.data));
+        
+        // Vérifier que response.data existe et contient un ID
+        if (response && response.data && typeof response.data === 'object' && !Array.isArray(response.data)) {
+            console.log('✅ Structure valide, retourne response.data');
+            return response.data;
+        }
+        
+        // Si response.data est invalide mais que response contient directement les données
+        if (response && response.id) {
+            console.log('⚠️ ID trouvé directement dans response');
+            return response;
+        }
+        
+        // Dernière tentative - retourner la réponse telle quelle
+        console.warn('⚠️ Structure de réponse inattendue, retour de response tel quel');
+        return response;
+        
     } catch (error) {
+        console.error('❌ Erreur dans createChambre:', error);
         if (error.status === 422 || error.status === 400) {
             // Erreur de validation
             const validationErrors = error.data?.errors || {};
@@ -76,7 +100,8 @@ export async function createChambre(data) {
  */
 export async function updateChambre(id, data) {
     try {
-        const response = await httpClient.put(`${ENDPOINT}/${id}`, data);
+        // Utilise query string pour éviter les problèmes de routing avec PUT
+        const response = await httpClient.put(`${ENDPOINT}?id=${id}`, data);
         return response.data || response;
     } catch (error) {
         if (error.status === 422 || error.status === 400) {
@@ -98,7 +123,8 @@ export async function updateChambre(id, data) {
  */
 export async function deleteChambre(id) {
     try {
-        await httpClient.delete(`${ENDPOINT}/${id}`);
+        // Utilise query string pour éviter les problèmes de routing avec DELETE
+        await httpClient.delete(`${ENDPOINT}?id=${id}`);
         return { success: true };
     } catch (error) {
         if (error.status === 404) {

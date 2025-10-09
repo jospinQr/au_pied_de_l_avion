@@ -166,6 +166,16 @@ class Reservation {
      * Vérifier le chevauchement pour chambre/salle
      */
     public function hasConflict($type, $resourceId, $dateDebut, $dateFin) {
+        // Log pour debug
+        error_log("[hasConflict] Type: $type, ResourceID: $resourceId");
+        error_log("[hasConflict] Date début: $dateDebut, Date fin: $dateFin");
+        
+        // Vérifier que resourceId n'est pas null
+        if (!$resourceId) {
+            error_log("[hasConflict] ❌ Resource ID est NULL!");
+            return true; // Considérer comme conflit si pas de ressource
+        }
+        
         $field = $type === 'chambre' ? 'chambre_id' : 'salle_id';
         $sql = "SELECT COUNT(*) as cnt FROM {$this->table}
                 WHERE type = :type AND {$field} = :rid
@@ -173,6 +183,9 @@ class Reservation {
                 AND ((date_debut <= :date_debut1 AND date_fin > :date_debut2)
                   OR (date_debut < :date_fin1 AND date_fin >= :date_fin2)
                   OR (date_debut >= :date_debut3 AND date_fin <= :date_fin3))";
+        
+        error_log("[hasConflict] SQL: " . $sql);
+        
         $stmt = $this->db->prepare($sql);
         $stmt->bindParam(':type', $type);
         $stmt->bindParam(':rid', $resourceId);
@@ -184,7 +197,12 @@ class Reservation {
         $stmt->bindParam(':date_fin3', $dateFin);
         $stmt->execute();
         $row = $stmt->fetch();
-        return ((int)$row['cnt']) > 0;
+        
+        $hasConflict = ((int)$row['cnt']) > 0;
+        error_log("[hasConflict] Nombre de conflits trouvés: " . $row['cnt']);
+        error_log("[hasConflict] Résultat: " . ($hasConflict ? "CONFLIT" : "OK"));
+        
+        return $hasConflict;
     }
 
     /**
@@ -224,12 +242,25 @@ class Reservation {
     public function createSafe($data) {
         $this->db->beginTransaction();
         try {
+            // Log pour debug
+            error_log("=== CREATE SAFE RESERVATION ===");
+            error_log("Type: " . ($data['type'] ?? 'NULL'));
+            error_log("Chambre ID: " . ($data['chambre_id'] ?? 'NULL'));
+            error_log("Salle ID: " . ($data['salle_id'] ?? 'NULL'));
+            error_log("Date début: " . ($data['date_debut'] ?? 'NULL'));
+            error_log("Date fin: " . ($data['date_fin'] ?? 'NULL'));
+            
             // Vérifier conflit
             $resourceId = $data['type'] === 'chambre' ? $data['chambre_id'] : $data['salle_id'];
+            error_log("Resource ID pour vérification: " . $resourceId);
+            
             if ($this->hasConflict($data['type'], $resourceId, $data['date_debut'], $data['date_fin'])) {
+                error_log("❌ CONFLIT DÉTECTÉ!");
                 $this->db->rollback();
                 return ['error' => 'Le créneau demandé n\'est pas disponible'];
             }
+            
+            error_log("✅ Pas de conflit détecté");
 
             // Calculer prix
             $prixTotal = $this->computeTotalPrice($data['type'], $resourceId, $data['date_debut'], $data['date_fin']);

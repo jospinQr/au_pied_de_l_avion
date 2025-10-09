@@ -117,8 +117,8 @@ export async function renderContact() {
                                 <div>
                                     <h6 class="mb-1">Adresse</h6>
                                     <p class="mb-0 text-muted">
-                                        123 Rue de l'Aviation<br>
-                                        75001 Paris, France
+                                        Avenue de l'Aviation<br>
+                                        Kinshasa, RDC (République Démocratique du Congo)
                                     </p>
                                 </div>
                             </div>
@@ -130,8 +130,8 @@ export async function renderContact() {
                                 <div>
                                     <h6 class="mb-1">Téléphone</h6>
                                     <p class="mb-0 text-muted">
-                                        <a href="tel:+33123456789" class="text-decoration-none text-muted">
-                                            +33 1 23 45 67 89
+                                        <a href="tel:+243812345678" class="text-decoration-none text-muted">
+                                            +243 81 234 5678
                                         </a>
                                     </p>
                                 </div>
@@ -144,8 +144,8 @@ export async function renderContact() {
                                 <div>
                                     <h6 class="mb-1">Email</h6>
                                     <p class="mb-0 text-muted">
-                                        <a href="mailto:contact@aupiedavion.fr" class="text-decoration-none text-muted">
-                                            contact@aupiedavion.fr
+                                        <a href="mailto:contact@aupiedavion.cd" class="text-decoration-none text-muted">
+                                            contact@aupiedavion.cd
                                         </a>
                                     </p>
                                 </div>
@@ -238,7 +238,7 @@ export async function renderContact() {
                                 </h2>
                                 <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                     <div class="accordion-body">
-                                        Le petit-déjeuner buffet est disponible moyennant un supplément de 15€ par personne. 
+                                        Le petit-déjeuner buffet est disponible moyennant un supplément de 15$ par personne. 
                                         Il est servi de 7h à 10h30 en semaine et jusqu'à 11h le week-end.
                                     </div>
                                 </div>
@@ -265,7 +265,7 @@ export async function renderContact() {
                                 <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
                                     <div class="accordion-body">
                                         Les animaux de compagnie de petite taille sont acceptés moyennant un supplément 
-                                        de 10€ par nuit. Merci de nous prévenir lors de votre réservation.
+                                        de 10$ par nuit. Merci de nous prévenir lors de votre réservation.
                                     </div>
                                 </div>
                             </div>

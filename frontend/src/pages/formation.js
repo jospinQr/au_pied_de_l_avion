@@ -361,8 +361,8 @@ export async function renderFormation() {
                                 <a href="#/contact" class="btn btn-primary btn-lg" data-link>
                                     <i class="bi bi-envelope me-2"></i>Demander un devis
                                 </a>
-                                <a href="tel:+33123456789" class="btn btn-outline-primary btn-lg">
-                                    <i class="bi bi-telephone me-2"></i>+33 1 23 45 67 89
+                                <a href="tel:+243812345678" class="btn btn-outline-primary btn-lg">
+                                    <i class="bi bi-telephone me-2"></i>+243 81 234 5678
                                 </a>
                             </div>
                         </div>
@@ -451,7 +451,7 @@ export async function renderFormation() {
                     <a href="#/contact" class="btn btn-light btn-lg" data-link>
                         <i class="bi bi-envelope me-2"></i>Demander des informations
                     </a>
-                    <a href="tel:+33123456789" class="btn btn-outline-light btn-lg">
+                    <a href="tel:+243812345678" class="btn btn-outline-light btn-lg">
                         <i class="bi bi-telephone me-2"></i>Nous appeler
                     </a>
                 </div>

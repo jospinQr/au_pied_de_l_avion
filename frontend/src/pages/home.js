@@ -326,19 +326,19 @@ function renderTestimonials() {
         {
             text: "Un séjour absolument parfait ! Les chambres sont magnifiques, le personnel est aux petits soins et le petit-déjeuner est délicieux. Je recommande vivement !",
             author: "Marie Dubois",
-            location: "Paris, France",
+            location: "Kinshasa, RDC",
             rating: 5
         },
         {
             text: "Excellent rapport qualité-prix. L'hôtel est bien situé, très propre et le staff est très accueillant. Nous reviendrons sans hésiter.",
             author: "Jean Martin",
-            location: "Lyon, France",
+            location: "Lubumbashi, RDC",
             rating: 5
         },
         {
             text: "Parfait pour un séjour professionnel. Les salles de réunion sont très bien équipées et le Wi-Fi est rapide. Service impeccable.",
             author: "Sophie Laurent",
-            location: "Marseille, France",
+            location: "Goma, RDC",
             rating: 5
         }
     ];
@@ -382,8 +382,8 @@ function getLitTypeLabel(type) {
  * Formater un prix
  */
 function formatPrice(price) {
-    if (!price) return '0 €';
-    return new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(price);
+    if (!price) return '0 $';
+    return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }).format(price);
 }
 
 /**

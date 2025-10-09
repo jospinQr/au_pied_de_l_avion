@@ -49,7 +49,7 @@ export async function renderChambresPublic() {
                     </div>
                     <div class="col-md-2">
                         <label for="filter-prix" class="form-label fw-bold">Prix max</label>
-                        <input type="number" class="form-control" id="filter-prix" placeholder="€">
+                        <input type="number" class="form-control" id="filter-prix" placeholder="$">
                     </div>
                     <div class="col-md-2">
                         <label class="form-label d-block">&nbsp;</label>
@@ -286,10 +286,10 @@ function getLitTypeLabel(type) {
  * Formater un prix
  */
 function formatPrice(price) {
-    if (!price) return '0 €';
-    return new Intl.NumberFormat('fr-FR', { 
+    if (!price) return '0 $';
+    return new Intl.NumberFormat('en-US', { 
         style: 'currency', 
-        currency: 'EUR', 
+        currency: 'USD', 
         maximumFractionDigits: 0 
     }).format(price);
 }

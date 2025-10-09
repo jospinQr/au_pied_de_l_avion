@@ -156,10 +156,10 @@ function renderSallesGrid(salles) {
  * Formater un prix
  */
 function formatPrice(price) {
-    if (!price) return '0 €';
-    return new Intl.NumberFormat('fr-FR', { 
+    if (!price) return '0 $';
+    return new Intl.NumberFormat('en-US', { 
         style: 'currency', 
-        currency: 'EUR', 
+        currency: 'USD', 
         maximumFractionDigits: 0 
     }).format(price);
 }

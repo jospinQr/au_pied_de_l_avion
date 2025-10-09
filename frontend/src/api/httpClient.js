@@ -66,9 +66,27 @@ class HttpClient {
         }
 
         try {
-            return isJson ? await response.json() : await response.text();
+            const text = await response.text();
+            console.log('📄 Texte de réponse reçu:', text.substring(0, 500));
+            
+            if (isJson && text) {
+                try {
+                    const parsed = JSON.parse(text);
+                    console.log('✅ JSON parsé avec succès:', parsed);
+                    return parsed;
+                } catch (jsonError) {
+                    console.error('❌ Erreur parsing JSON:', jsonError);
+                    console.error('📄 Texte brut (premiers 500 chars):', text.substring(0, 500));
+                    console.error('📄 Texte brut complet:', text);
+                    throw new Error('Réponse invalide du serveur. Le JSON est mal formé. Vérifiez la console.');
+                }
+            }
+            console.log('⚠️ Réponse non-JSON retournée:', text);
+            return text;
         } catch (e) {
-            throw new Error('Erreur lors du parsing de la réponse JSON');
+            console.error('❌ Erreur de lecture complète:', e);
+            console.error('Stack trace:', e.stack);
+            throw new Error('Erreur lors de la lecture de la réponse: ' + e.message);
         }
     }
 
@@ -102,13 +120,21 @@ class HttpClient {
             method,
             headers: requestHeaders,
             mode: 'cors',
-            credentials: 'omit'
+            credentials: 'include'  // Important pour les sessions/cookies
         };
 
-        // Ajouter le body pour les méthodes POST, PUT, PATCH
-        if (body && ['POST', 'PUT', 'PATCH'].includes(method)) {
-            requestConfig.body = JSON.stringify(body);
+        // Ajouter le body pour les méthodes POST, PUT, PATCH, DELETE
+        if (body && ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
+            requestConfig.body = typeof body === 'string' ? body : JSON.stringify(body);
         }
+
+        // Log pour débogage
+        console.log('🌐 Requête HTTP:', {
+            method: method,
+            url: url,
+            hasBody: !!requestConfig.body,
+            bodyLength: requestConfig.body ? requestConfig.body.length : 0
+        });
 
         try {
             // Lancer la requête avec timeout
@@ -116,6 +142,12 @@ class HttpClient {
             const timeoutPromise = this.createTimeout(this.timeout);
             
             const response = await Promise.race([fetchPromise, timeoutPromise]);
+            
+            console.log('📥 Réponse reçue:', {
+                status: response.status,
+                statusText: response.statusText,
+                url: response.url
+            });
             
             return await this.handleResponse(response);
             
@@ -147,6 +179,9 @@ class HttpClient {
      * Méthode POST
      */
     async post(endpoint, body = null, options = {}) {
+        console.log('🔵 HTTP POST:', endpoint);
+        console.log('📦 Body:', body);
+        console.log('🔧 Options:', options);
         return this.request(endpoint, { method: 'POST', body, ...options });
     }
 
@@ -154,7 +189,12 @@ class HttpClient {
      * Méthode PUT
      */
     async put(endpoint, body = null, options = {}) {
-        return this.request(endpoint, { method: 'PUT', body, ...options });
+        // Ajouter le header X-HTTP-Method-Override pour contourner les limitations Apache
+        const headers = {
+            'X-HTTP-Method-Override': 'PUT',
+            ...(options.headers || {})
+        };
+        return this.request(endpoint, { method: 'POST', body, ...options, headers });
     }
 
     /**
@@ -167,8 +207,36 @@ class HttpClient {
     /**
      * Méthode DELETE
      */
-    async delete(endpoint, options = {}) {
-        return this.request(endpoint, { method: 'DELETE', ...options });
+    async delete(endpoint, body = null, options = {}) {
+        // Ajouter le header X-HTTP-Method-Override pour contourner les limitations Apache
+        const headers = {
+            'X-HTTP-Method-Override': 'DELETE',
+            ...(options.headers || {})
+        };
+        return this.request(endpoint, { method: 'POST', body, ...options, headers });
+    }
+
+    /**
+     * Upload de fichiers avec FormData
+     */
+    async postFormData(endpoint, formData) {
+        const url = this.buildURL(endpoint);
+        
+        try {
+            const response = await fetch(url, {
+                method: 'POST',
+                body: formData,
+                credentials: 'include'
+            });
+
+            return await this.handleResponse(response);
+
+        } catch (error) {
+            if (window.__CONFIG__?.DEBUG) {
+                console.error('Erreur POST FormData:', endpoint, error);
+            }
+            throw error;
+        }
     }
 }
 

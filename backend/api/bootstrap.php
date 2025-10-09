@@ -4,6 +4,11 @@
  * Fichier d'initialisation pour tous les endpoints API
  */
 
+// Démarrer la session
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 // Configuration des erreurs pour le développement
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
@@ -18,15 +23,36 @@ require_once __DIR__ . '/../utils/Security.php';
 require_once __DIR__ . '/../utils/Validator.php';
 
 // Configuration CORS
-header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Origin: http://localhost');
 header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
 header('Access-Control-Allow-Headers: Content-Type, Authorization, X-Requested-With');
+header('Access-Control-Allow-Credentials: true');
 header('Access-Control-Max-Age: 86400');
 
 // Gérer les requêtes OPTIONS (preflight)
 if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
     http_response_code(200);
     exit();
+}
+
+// Support pour X-HTTP-Method-Override (pour contourner les limitations de DELETE/PUT)
+if (isset($_SERVER['HTTP_X_HTTP_METHOD_OVERRIDE'])) {
+    $_SERVER['REQUEST_METHOD'] = strtoupper($_SERVER['HTTP_X_HTTP_METHOD_OVERRIDE']);
+}
+
+// Support alternatif via _method dans le body pour POST
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $input = file_get_contents('php://input');
+    if ($input) {
+        $data = json_decode($input, true);
+        if (isset($data['_method'])) {
+            $_SERVER['REQUEST_METHOD'] = strtoupper($data['_method']);
+            unset($data['_method']);
+            // Remettre les données nettoyées dans php://input n'est pas possible,
+            // mais on peut stocker dans une variable globale
+            $GLOBALS['_override_input'] = json_encode($data);
+        }
+    }
 }
 
 // Headers de sécurité
@@ -38,7 +64,12 @@ header('X-XSS-Protection: 1; mode=block');
  * Fonction pour récupérer les données JSON de la requête
  */
 function getJsonInput() {
-    $input = file_get_contents('php://input');
+    // Si un override input existe (cas du _method), l'utiliser
+    if (isset($GLOBALS['_override_input'])) {
+        $input = $GLOBALS['_override_input'];
+    } else {
+        $input = file_get_contents('php://input');
+    }
     
     if (empty($input)) {
         return [];

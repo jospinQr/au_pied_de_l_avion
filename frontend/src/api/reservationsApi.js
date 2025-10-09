@@ -5,7 +5,7 @@
 
 import httpClient from './httpClient.js';
 
-const ENDPOINT = 'api/reservations';
+const ENDPOINT = 'api/reservations/';  // ⚠️ IMPORTANT: Le slash final évite une redirection 301
 
 /**
  * Récupérer toutes les réservations avec filtres optionnels
@@ -61,7 +61,8 @@ export async function createReservation(data) {
  */
 export async function updateReservation(id, data) {
     try {
-        const response = await httpClient.put(`${ENDPOINT}/${id}`, data);
+        // Utilise query string pour éviter les problèmes de routing
+        const response = await httpClient.put(`${ENDPOINT}?id=${id}`, data);
         return response.data || response;
     } catch (error) {
         if (error.status === 422 || error.status === 400) {
@@ -83,7 +84,8 @@ export async function updateReservation(id, data) {
  */
 export async function deleteReservation(id) {
     try {
-        await httpClient.delete(`${ENDPOINT}/${id}`);
+        // Utilise query string pour éviter les problèmes de routing
+        await httpClient.delete(`${ENDPOINT}?id=${id}`);
         return { success: true };
     } catch (error) {
         if (error.status === 404) {

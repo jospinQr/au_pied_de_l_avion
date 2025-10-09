@@ -50,9 +50,39 @@ class ChambreController {
             return Response::validationError($validator->errors());
         }
         $payload['equipements'] = isset($payload['equipements']) ? json_encode($payload['equipements']) : null;
-        $ok = $this->model->create($payload);
-        if (!$ok) { return Response::serverError(); }
-        return Response::created($payload);
+        $id = $this->model->create($payload);
+        
+        // Log pour débogage
+        error_log("=== CRÉATION CHAMBRE ===");
+        error_log("Payload reçu: " . json_encode($payload));
+        error_log("ID créé: " . ($id ?: 'FALSE'));
+        error_log("Type de l'ID: " . gettype($id));
+        
+        if (!$id) { 
+            error_log("❌ Erreur: ID non créé");
+            return Response::serverError('Erreur lors de la création de la chambre'); 
+        }
+        
+        $created = $this->model->findById($id);
+        error_log("Chambre récupérée: " . json_encode($created));
+        error_log("Type de created: " . gettype($created));
+        error_log("Est un array: " . (is_array($created) ? 'OUI' : 'NON'));
+        if ($created) {
+            error_log("Clés disponibles: " . implode(', ', array_keys($created)));
+            error_log("ID dans l'objet: " . ($created['id'] ?? 'NON TROUVÉ'));
+        } else {
+            error_log("❌ created est FALSE/NULL/EMPTY");
+        }
+        
+        // Vérifier que l'objet contient bien les données
+        if (!$created || !isset($created['id'])) {
+            error_log("❌ ERREUR CRITIQUE: L'objet créé ne contient pas d'ID!");
+            return Response::serverError('Chambre créée mais impossible de la récupérer');
+        }
+        
+        error_log("✅ Envoi de la réponse avec l'objet: " . json_encode($created));
+        
+        return Response::created($created);
     }
 
     public function update($id, $payload) {
