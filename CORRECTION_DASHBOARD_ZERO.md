@@ -233,3 +233,8 @@ C:\xampp\php\php.exe test_api_dashboard.php
 **Système :** AuPiedAvion - Centre d'accueil / Hôtel  
 **Problème :** Dashboard affiche 0 alors que données existent
 
+
+
+
+
+

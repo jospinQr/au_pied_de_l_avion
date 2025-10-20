@@ -221,12 +221,20 @@ class HttpClient {
      */
     async postFormData(endpoint, formData) {
         const url = this.buildURL(endpoint);
-        
+
         try {
+            // Ajouter Authorization si disponible (comme pour les autres requêtes)
+            const headers = { 'Accept': 'application/json' };
+            const token = localStorage.getItem('auth_token');
+            if (token) {
+                headers['Authorization'] = `Bearer ${token}`;
+            }
+
             const response = await fetch(url, {
                 method: 'POST',
                 body: formData,
-                credentials: 'include'
+                credentials: 'include',
+                headers
             });
 
             return await this.handleResponse(response);

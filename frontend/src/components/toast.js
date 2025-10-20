@@ -24,6 +24,7 @@ export function showToast(message, type = 'info', duration = 5000) {
             bg: 'success'
         },
         error: {
+            
             icon: 'bi-x-circle-fill',
             title: 'Erreur',
             bg: 'danger'

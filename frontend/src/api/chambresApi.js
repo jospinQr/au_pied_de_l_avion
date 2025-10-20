@@ -44,7 +44,7 @@ export async function getChambresDisponibles(dateDebut, dateFin, filters = {}) {
             date_fin: dateFin,
             ...filters
         };
-        const response = await httpClient.get(`${ENDPOINT}/available`, params);
+        const response = await httpClient.get(`${ENDPOINT}available`, params);
         return response.data || response;
     } catch (error) {
         throw new Error(error.message || 'Erreur lors de la vérification de disponibilité');

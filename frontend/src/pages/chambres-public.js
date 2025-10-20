@@ -167,7 +167,7 @@ function renderChambresGrid(chambres) {
         <div class="col-md-6 col-lg-4 fade-in">
             <div class="room-card">
                 <div class="position-relative">
-                    <img src="${chambre.image_url || getDefaultImage()}" 
+                    <img src="${chambre.image_url ? 'http://localhost/AuPiedAvion/' + chambre.image_url : getDefaultImage()}" 
                          alt="${escapeHtml(chambre.nom)}" 
                          class="room-card-img">
                     <span class="badge badge-disponible position-absolute top-0 end-0 m-3">

@@ -1,0 +1,74 @@
+/**
+ * Styles pour le composant ImageUploader
+ */
+
+.image-uploader .upload-zone {
+    background-color: #f8f9fa;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.image-uploader .upload-zone:hover {
+    background-color: #e9ecef;
+    border-color: #667eea !important;
+}
+
+.image-uploader .upload-zone.border-primary {
+    background-color: #e7f1ff;
+}
+
+.image-uploader .upload-icon {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.image-uploader .image-card {
+    transition: all 0.3s ease;
+    background: white;
+}
+
+.image-uploader .image-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.image-uploader .image-overlay {
+    background: rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.image-uploader .image-card:hover .image-overlay {
+    opacity: 1;
+}
+
+.image-uploader .images-gallery {
+    min-height: 100px;
+}
+
+/* Animation de chargement */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.image-uploader .loading {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+

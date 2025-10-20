@@ -298,3 +298,8 @@ Votre dashboard admin est maintenant **entièrement VERT** ! 🟢
 **Système :** AuPiedAvion - Centre d'accueil / Hôtel  
 **Changement :** Thème vert pour le dashboard admin
 
+
+
+
+
+

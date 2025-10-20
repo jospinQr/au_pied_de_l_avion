@@ -92,7 +92,7 @@ function renderSallesGrid(salles) {
     container.innerHTML = salles.map(salle => `
         <div class="col-md-6 col-lg-4 fade-in">
             <div class="room-card h-100">
-                <img src="${salle.image_url || 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=600&fit=crop'}" 
+                <img src="${salle.image_url ? 'http://localhost/AuPiedAvion/' + salle.image_url : 'https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&h=600&fit=crop'}" 
                      alt="${escapeHtml(salle.nom)}" 
                      class="room-card-img">
                 <div class="room-card-body">

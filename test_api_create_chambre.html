@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test API - Création Chambre</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .log {
+            background: #000;
+            color: #0f0;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            max-height: 500px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .error { color: #f00; }
+        .success { color: #0f0; }
+        .warning { color: #ff0; }
+        .info { color: #0af; }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test API - Création de Chambre</h1>
+    
+    <div class="test-box">
+        <h2>1. Connexion Admin</h2>
+        <input type="text" id="username" placeholder="Username" value="superadmin">
+        <input type="password" id="password" placeholder="Password" value="SuperAdmin2024!">
+        <button onclick="login()">🔐 Se connecter</button>
+        <div id="login-status"></div>
+    </div>
+
+    <div class="test-box">
+        <h2>2. Créer une Chambre de Test</h2>
+        <button onclick="createTestChambre()">➕ Créer Chambre</button>
+    </div>
+
+    <div class="test-box">
+        <h2>📋 Console de Log</h2>
+        <div id="log" class="log">En attente...</div>
+    </div>
+
+    <script>
+        const API_BASE = 'http://localhost/AuPiedAvion/backend/';
+        let authToken = null;
+        
+        function log(message, type = 'info') {
+            const logDiv = document.getElementById('log');
+            const timestamp = new Date().toLocaleTimeString();
+            const className = type;
+            logDiv.innerHTML += `<span class="${className}">[${timestamp}] ${message}</span>\n`;
+            logDiv.scrollTop = logDiv.scrollHeight;
+        }
+
+        function clearLog() {
+            document.getElementById('log').innerHTML = '';
+        }
+
+        async function login() {
+            clearLog();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            log('🔐 Tentative de connexion...', 'info');
+            
+            try {
+                const response = await fetch(API_BASE + 'api/auth/login.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password }),
+                    credentials: 'include'  // IMPORTANT: pour les cookies de session
+                });
+
+                log('📥 Statut réponse: ' + response.status, 'info');
+                
+                const data = await response.json();
+                log('📦 Réponse complète: ' + JSON.stringify(data, null, 2), 'info');
+                
+                // Le système utilise l'authentification par SESSION (pas de token JWT)
+                if (data.success && data.data && data.data.user) {
+                    authToken = 'SESSION'; // Marquer qu'on est connecté
+                    log('✅ Connexion réussie!', 'success');
+                    log('👤 Utilisateur: ' + data.data.user.username, 'success');
+                    log('🎭 Rôle: ' + data.data.user.role, 'success');
+                    log('🍪 Session établie (authentification par cookie)', 'success');
+                    document.getElementById('login-status').innerHTML = 
+                        '<span style="color: green;">✅ Connecté - ' + data.data.user.username + '</span>';
+                } else {
+                    log('❌ Échec de connexion', 'error');
+                    log('Détails: ' + JSON.stringify(data), 'error');
+                }
+            } catch (error) {
+                log('❌ ERREUR: ' + error.message, 'error');
+                console.error(error);
+            }
+        }
+
+        async function createTestChambre() {
+            if (!authToken) {
+                log('❌ Veuillez vous connecter d\'abord!', 'error');
+                return;
+            }
+
+            log('\n=================================', 'info');
+            log('➕ CRÉATION D\'UNE CHAMBRE TEST', 'info');
+            log('=================================', 'info');
+
+            const chambreData = {
+                numero_chambre: 'TEST-' + Date.now(),
+                nom: 'Chambre Test API',
+                description: 'Test de création via API',
+                capacite: 2,
+                prix_nuit: 100,
+                statut: 'disponible',
+                equipements: ['wifi', 'tv', 'climatisation'],
+                superficie: 25,
+                lit_type: 'double',
+                vue_type: 'jardin'
+            };
+
+            log('📦 Données envoyées:', 'info');
+            log(JSON.stringify(chambreData, null, 2), 'info');
+
+            try {
+                log('\n🌐 Envoi de la requête POST...', 'info');
+                
+                const response = await fetch(API_BASE + 'api/chambres', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                        // Pas d'Authorization header - utilise les cookies de session
+                    },
+                    body: JSON.stringify(chambreData),
+                    credentials: 'include'  // IMPORTANT: envoie les cookies de session
+                });
+
+                log('📥 Statut HTTP: ' + response.status + ' ' + response.statusText, 
+                    response.ok ? 'success' : 'error');
+                log('📥 Type de contenu: ' + response.headers.get('content-type'), 'info');
+
+                // Lire le texte brut d'abord
+                const textResponse = await response.text();
+                log('\n📄 Réponse brute (texte):', 'info');
+                log(textResponse.substring(0, 500), 'info');
+
+                // Essayer de parser en JSON
+                let jsonData;
+                try {
+                    jsonData = JSON.parse(textResponse);
+                    log('\n✅ Parse JSON réussi:', 'success');
+                    log(JSON.stringify(jsonData, null, 2), 'success');
+                } catch (parseError) {
+                    log('\n❌ Erreur de parse JSON!', 'error');
+                    log('Erreur: ' + parseError.message, 'error');
+                    return;
+                }
+
+                // Analyser la structure
+                log('\n🔍 ANALYSE DE LA STRUCTURE:', 'warning');
+                log('Type de jsonData: ' + typeof jsonData, 'info');
+                log('Est un Array: ' + Array.isArray(jsonData), 'info');
+                
+                if (jsonData) {
+                    log('Clés de jsonData: ' + Object.keys(jsonData).join(', '), 'info');
+                    
+                    if (jsonData.data !== undefined) {
+                        log('Type de data: ' + typeof jsonData.data, 'info');
+                        log('data est un Array: ' + Array.isArray(jsonData.data), 'info');
+                        
+                        if (jsonData.data) {
+                            log('Clés de data: ' + Object.keys(jsonData.data).join(', '), 'info');
+                            log('data.id: ' + (jsonData.data.id || 'UNDEFINED'), 'warning');
+                        }
+                    }
+                    
+                    log('jsonData.id: ' + (jsonData.id || 'UNDEFINED'), 'warning');
+                }
+
+                // Test d'extraction de l'ID comme dans le frontend
+                log('\n🎯 TEST D\'EXTRACTION DE L\'ID:', 'warning');
+                const result = jsonData.data || jsonData;
+                log('result après extraction: ' + JSON.stringify(result), 'info');
+                log('result.id: ' + (result.id || 'UNDEFINED'), result.id ? 'success' : 'error');
+                log('result.data?.id: ' + (result.data?.id || 'UNDEFINED'), result.data?.id ? 'success' : 'error');
+
+                const extractedId = result.id || result.data?.id;
+                if (extractedId) {
+                    log('\n✅ ✅ ✅ ID EXTRAIT AVEC SUCCÈS: ' + extractedId, 'success');
+                } else {
+                    log('\n❌ ❌ ❌ IMPOSSIBLE D\'EXTRAIRE L\'ID!', 'error');
+                }
+
+            } catch (error) {
+                log('\n❌ EXCEPTION: ' + error.message, 'error');
+                console.error('Erreur complète:', error);
+            }
+        }
+
+        // Vérifier si une session existe déjà
+        window.onload = async function() {
+            log('🔍 Vérification de la session...', 'info');
+            try {
+                const response = await fetch(API_BASE + 'api/auth/me.php', {
+                    credentials: 'include'
+                });
+                const data = await response.json();
+                if (data.success && data.data && data.data.user && data.data.user.id) {
+                    authToken = 'SESSION';
+                    document.getElementById('login-status').innerHTML = 
+                        '<span style="color: green;">✅ Déjà connecté - ' + data.data.user.username + '</span>';
+                    log('✅ Session active trouvée: ' + data.data.user.username, 'success');
+                } else {
+                    log('ℹ️ Aucune session active', 'info');
+                }
+            } catch (error) {
+                log('⚠️ Impossible de vérifier la session', 'warning');
+            }
+        };
+    </script>
+</body>
+</html>
+

@@ -247,7 +247,7 @@ async function loadFeaturedRooms() {
         container.innerHTML = featured.map(room => `
             <div class="col-md-6 col-lg-4">
                 <div class="room-card">
-                    <img src="${room.image_url || 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=800&h=600&fit=crop'}" 
+                    <img src="${room.image_url ? 'http://localhost/AuPiedAvion/' + room.image_url : getDefaultImage()}" 
                          alt="${escapeHtml(room.nom)}" 
                          class="room-card-img">
                     <div class="room-card-body">

@@ -94,6 +94,10 @@ switch ($method) {
             Response::serverError('Erreur lors de l\'enregistrement');
         }
         
+        // S'assurer que le champ image_url de la chambre est mis à jour
+        // même si ce n'est pas l'image principale
+        updateChambreImageUrl($chambreId, $imageData['image_path']);
+        
         Response::created([
             'id' => $imageId,
             'image_path' => $imageData['image_path'],
@@ -233,5 +237,28 @@ function createThumbnail($source, $destination, $width, $height) {
     
     imagedestroy($sourceImage);
     imagedestroy($destImage);
+}
+
+/**
+ * Mettre à jour le champ image_url de la table chambres
+ */
+function updateChambreImageUrl($chambreId, $imagePath) {
+    try {
+        $database = new Database();
+        $conn = $database->getConnection();
+        
+        $query = "UPDATE chambres 
+                  SET image_url = :image_path 
+                  WHERE id = :chambre_id";
+        
+        $stmt = $conn->prepare($query);
+        $stmt->bindParam(':image_path', $imagePath, PDO::PARAM_STR);
+        $stmt->bindParam(':chambre_id', $chambreId, PDO::PARAM_INT);
+        
+        return $stmt->execute();
+    } catch (Exception $e) {
+        error_log('Erreur updateChambreImageUrl: ' . $e->getMessage());
+        return false;
+    }
 }
 
